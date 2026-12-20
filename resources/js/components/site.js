@@ -43,7 +43,7 @@ function respond(raw) {
         return { id: uid(), role: 'assistant', text: 'القدرات كمي + لفظي بتوقيت صارم (٢٥ دقيقة/قسم تقريبًا). سرّ التفوق: متوسط أقل من ٦٠ ثانية للسؤال + عدم الرجوع وتضييع الوقت. المحاكي عندنا مطابق للتوقيت والتوزيع.' };
     }
     if (has('دخول', 'حساب', 'طالب', 'إدارة', 'معلم', 'لوحة')) {
-        return { id: uid(), role: 'assistant', text: 'ثلاث مداخل: بوابة الطلاب لمتابعة درجاتك وتجميعاتك • لوحة التحكم الإمبراطورية للإدارة والمعلمين (admin / Emperor@2026 تجريبيًا). الأزرار في أعلى يمين الصفحة.', action: { label: 'إلى البوابة', href: '#top' } };
+        return { id: uid(), role: 'assistant', text: 'ثلاث مداخل: بوابة الطلاب لمتابعة درجاتك وتجميعاتك • لوحة التحكم الإمبراطورية للإدارة والمعلمين. الأزرار في أعلى يمين الصفحة.', action: { label: 'إلى البوابة', href: '#top' } };
     }
     if (has('من أنت', 'من انت', 'ai', 'ذكاء', 'مستشار')) {
         return { id: uid(), role: 'assistant', text: 'أنا مستشار الإمبراطور — محرك AI Qiyas Pro: محلل قواعد تعليمية مصمم لأسئلة قياس. أجيب بسرعة فائقة عن الباقات والاستراتيجيات والحساب السريع، وأُحيلك دائمًا للمكان الصحيح في المنصة.' };
@@ -385,7 +385,6 @@ export default function registerSite(Alpine) {
         remember: false,
         busy: false,
         error: null,
-        quickFilled: false,
         imperialSelection: null,
         reg: blankReg(),
         regError: null,
@@ -408,23 +407,15 @@ export default function registerSite(Alpine) {
             if (m !== 'closed') window.dispatchEvent(new CustomEvent('emperor:close-windows'));
             Object.assign(this, {
                 modal: m, mode: 'login', identifier: '', password: '', showPass: false, remember: false, busy: false,
-                error: null, quickFilled: false, imperialSelection: null, reg: blankReg(), regError: null,
+                error: null, imperialSelection: null, reg: blankReg(), regError: null,
                 resetStep: null, resetId: '', resetCode: '', newPass: '', maskedEmail: null, resetError: null, resetDone: false,
             });
         },
-        quickFill() {
-            this.quickFilled = true;
-            this.identifier = this.isImperial ? 'admin' : 'student@emperor.sa';
-            this.password = 'Emperor@2026';
-            this.remember = true;
-            this.error = null;
-        },
         pickImperial(kind) {
             this.imperialSelection = kind;
-            this.identifier = kind === 'admin' ? 'admin' : 'fahad.zahrani@emperor.edu.sa';
-            this.password = 'Emperor@2026';
+            this.identifier = '';
+            this.password = '';
             this.error = null;
-            this.quickFilled = true;
         },
         async submit() {
             if (this.busy) return;

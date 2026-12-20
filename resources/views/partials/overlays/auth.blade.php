@@ -27,17 +27,6 @@
                 </div>
             </div>
 
-            {{-- student quick CTA (login mode only) --}}
-            <button type="button" x-show="!isImperial && mode === 'login' && !resetStep" @click="quickFill()"
-                class="group mb-4 flex w-full items-center gap-3 rounded-2xl border border-secondary-100 bg-secondary-soft p-3.5 text-start transition-all hover:border-secondary-500/40 hover:shadow-md">
-                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white/80 text-secondary shadow-xs"><x-i name="zap" class="size-5" /></span>
-                <span class="flex-1">
-                    <span class="block text-small font-black text-foreground">جرّب المنصة كطالب متفوق بضغطة زر</span>
-                    <span class="block text-[10px] font-bold text-foreground-3">تعبئة الحساب التجريبي: student@emperor.sa / Emperor@2026</span>
-                </span>
-                <span x-show="quickFilled"><x-i name="check-circle-2" class="size-5 shrink-0 text-success" /></span>
-            </button>
-
             {{-- mode switch (students) --}}
             <div x-show="!isImperial && !resetStep" class="mb-4 grid grid-cols-2 gap-1 rounded-xl border border-border bg-surface-2 p-1" role="tablist" aria-label="وضع البوابة">
                 @foreach (['login' => 'تسجيل الدخول', 'register' => 'حساب جديد'] as $m => $label)
@@ -57,7 +46,7 @@
                             <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-500 text-white shadow-xs transition-transform duration-300 group-hover:scale-110"><x-i name="crown" class="size-4" /></span>
                             الإدارة العليا
                         </span>
-                        <span class="mt-1.5 block text-[10px] font-bold leading-relaxed text-foreground-3">(كامل الصلاحيات) · حساب تجريبي: <span class="num" dir="ltr">admin / Emperor@2026</span></span>
+                        <span class="mt-1.5 block text-[10px] font-bold leading-relaxed text-foreground-3">كامل الصلاحيات</span>
                     </button>
                     <button type="button" @click="pickImperial('teacher')"
                         class="group rounded-2xl border border-primary-100 bg-primary-soft/70 p-3.5 text-start transition-all hover:border-primary-300 hover:shadow-md">
@@ -65,7 +54,7 @@
                             <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-primary-400 to-primary-700 text-white shadow-xs transition-transform duration-300 group-hover:scale-110"><x-i name="graduation-cap" class="size-4" /></span>
                             المعلم والمشرف الأكاديمي
                         </span>
-                        <span class="mt-1.5 block text-[10px] font-bold leading-relaxed text-foreground-3">البريد المعتمد: <span class="num" dir="ltr">fahad.zahrani@emperor.edu.sa</span></span>
+                        <span class="mt-1.5 block text-[10px] font-bold leading-relaxed text-foreground-3">الدخول ببريدك الإلكتروني المعتمد</span>
                     </button>
                 </div>
             </div>
@@ -91,7 +80,7 @@
                                 <span x-text="isImperial ? 'اسم المستخدم أو البريد الإلكتروني المعتمد' : 'البريد الإلكتروني لحساب الطالب'"></span>
                             </span>
                             <input x-model="resetId" required autocomplete="username" :type="isImperial ? 'text' : 'email'" :dir="isImperial ? 'rtl' : 'ltr'"
-                                :placeholder="isImperial ? 'admin أو fahad.zahrani@emperor.edu.sa' : 'student@example.com'" class="{{ $inputCls }}" />
+                                :placeholder="isImperial ? 'اسم المستخدم أو بريدك المعتمد' : 'student@example.com'" class="{{ $inputCls }}" />
                         </label>
                         <button type="submit" :disabled="busy"
                             class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-primary-500 to-primary-700 text-small font-black text-white shadow-lg shadow-primary-500/25 transition-all hover:brightness-110 disabled:opacity-60">
@@ -207,7 +196,7 @@
                     </span>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 start-3.5 grid place-items-center text-foreground-3" aria-hidden="true"><x-i name="user-round" class="size-4.5" /></span>
-                        <input x-model="identifier" required autocomplete="username" :placeholder="isImperial ? 'admin أو بريدك المعتمد' : 'student@emperor.sa'" class="{{ $inputCls }}" />
+                        <input x-model="identifier" required autocomplete="username" :placeholder="isImperial ? 'اسم المستخدم أو بريدك المعتمد' : 'student@example.com'" class="{{ $inputCls }}" />
                     </div>
                 </label>
 
